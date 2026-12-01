@@ -3,6 +3,7 @@ import { Suspense } from "react";
 import { cookies } from "next/headers";
 import { redirect } from "next/navigation";
 import { logoutAction } from "@/actions/auth";
+import Link from "next/link";
 
 async function DashboardContent() {
   const cookieStore = await cookies();
@@ -43,6 +44,7 @@ async function DashboardContent() {
 
           <p><strong>ID Pengguna (MySQL):</strong> {userData.id}</p>
           <p><strong>Nama Lengkap:</strong> {userData.name}</p>
+          <p><strong>NIM:</strong> {userData.nim || "-"}</p>
           <p><strong>Email Terdaftar:</strong> {userData.email}</p>
           <p><strong>Hak Akses:</strong> {userData.role}</p>
           <p>
@@ -62,3 +64,10 @@ export default function DashboardPage() {
     </Suspense>
   );
 }
+
+<Link
+  href="/dashboard/profile"
+  className="inline-block mt-4 bg-blue-600 hover:bg-blue-700 text-white px-4 py-2 rounded-lg"
+>
+  Lihat Profil Saya
+</Link>
